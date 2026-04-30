@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+:root {
+  --u-card: rgba(255,255,255,0.86);
+  --u-border: #e1e6ff;
+  --u-text: #0f172a;
+  --u-muted: #6b7280;
+  --u-purple: #8b5cf6;
+  --u-blue: #3b82f6;
+  --u-cyan: #06b6d4;
+}
+
+.upload-page {
+  width: min(1200px, calc(100% - 40px));
+  margin: 30px auto;
+}
+
+.upload-header {
+  margin-bottom: 24px;
+}
+
+.upload-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid var(--u-border);
+  color: var(--u-blue);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(59,130,246,.08);
+}
+
+.upload-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--u-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(6,182,212,.7);
+}
+
+.upload-header h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin: 10px 0 6px;
+  background: linear-gradient(135deg,var(--u-purple),var(--u-blue),var(--u-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.upload-header p {
+  color: var(--u-muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.upload-wrap {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.upload-card,
+.info-card {
+  background: var(--u-card);
+  border: 1px solid var(--u-border);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(59,130,246,.08);
+  backdrop-filter: blur(18px);
+}
+
+.upload-card h2,
+.info-card h2 {
+  color: var(--u-text);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+
+.upload-card p,
+.info-card p {
+  color: var(--u-muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.drop-box {
+  border: 2px dashed rgba(59,130,246,.35);
+  background: linear-gradient(135deg, rgba(139,92,246,.06), rgba(59,130,246,.06), rgba(6,182,212,.06));
+  border-radius: 24px;
+  padding: 30px 20px;
+  text-align: center;
+  transition: .3s ease;
+  margin-bottom: 18px;
+}
+
+.drop-box:hover {
+  border-color: var(--u-blue);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(59,130,246,.12);
+}
+
+.upload-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  color: white;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,var(--u-purple),var(--u-blue));
+  box-shadow: 0 12px 30px rgba(59,130,246,.25);
+}
+
+.drop-box strong {
+  display: block;
+  color: var(--u-text);
+  font-size: 16px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.drop-box span {
+  color: var(--u-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input[type=file] {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  background: #fff;
+  border: 1px solid var(--u-border);
+  border-radius: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+input[type=file]::file-selector-button {
+  border: none;
+  margin-right: 12px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: white;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(135deg,var(--u-purple),var(--u-blue));
+}
+
+.upload-btn {
+  width: 100%;
+  height: 48px;
+  margin-top: 16px;
+  border: none;
+  border-radius: 15px;
+  color: white;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  background: linear-gradient(135deg,var(--u-purple),var(--u-blue));
+  transition: .3s ease;
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(59,130,246,.25);
+}
+
+.info-list {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.info-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(255,255,255,.65);
+  border: 1px solid var(--u-border);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.info-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,rgba(139,92,246,.15),rgba(59,130,246,.15));
+}
+
+.info-item strong {
+  display: block;
+  color: var(--u-text);
+  font-size: 14px;
+  font-weight: 900;
+  margin-bottom: 3px;
+}
+
+.info-item span {
+  color: var(--u-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.code {
+  background: #111827;
+  color: #e5e7eb;
+  border-radius: 18px;
+  padding: 16px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 13px;
+  overflow-x: auto;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+
+.quick-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 15px;
+  border-radius: 14px;
+  border: 1px solid var(--u-border);
+  background: #fff;
+  color: #27304d;
+  font-size: 13px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: .25s ease;
+}
+
+.secondary-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(59,130,246,.13);
+}
+
+@media (max-width: 900px) {
+  .upload-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-header h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .upload-page {
+    width: min(100% - 24px, 520px);
+    margin: 18px auto;
+  }
+
+  .upload-card,
+  .info-card {
+    padding: 22px;
+    border-radius: 24px;
+  }
+
+  .quick-actions {
+    flex-direction: column;
+  }
+
+  .secondary-link {
+    width: 100%;
+  }
+}
+</style>
+
+<div class="upload-page">
+
+  <div class="upload-header">
+    <div class="upload-badge">CSV Intelligence</div>
+    <h1>Upload Leads CSV</h1>
+    <p>Import your existing leads and let the system analyze, score, and prepare outreach messages automatically.</p>
+  </div>
+
+  <div class="upload-wrap">
+
+    <div class="upload-card">
+      <h2>Upload & Analyze</h2>
+      <p>Your CSV will be processed, enriched with email extraction, scored, and converted into actionable B2B opportunities.</p>
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="drop-box">
+          <div class="upload-icon">⬆</div>
+          <strong>Select your CSV file</strong>
+          <span>Only .csv files supported</span>
+
+          <input type="file" name="csv_file" accept=".csv" required>
+        </div>
+
+        <button class="upload-btn" type="submit">Upload & Analyze Leads</button>
+      </form>
+
+      <div class="quick-actions">
+        <a class="secondary-link" href="/app/">Back to Dashboard</a>
+        <a class="secondary-link" href="/app/generate/">Generate New Leads</a>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>Required CSV Format</h2>
+      <p>Make sure your CSV file contains these exact column names:</p>
+
+      <div class="code">business_name,niche,location,website,phone,rating</div>
+
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-dot">
+  <i data-lucide="building-2"></i>
+</div>
+          <div>
+            <strong>Business Details</strong>
+            <span>Business name, niche, and location help identify the lead.</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-dot">
+  <i data-lucide="globe"></i>
+</div>
+          <div>
+            <strong>Website URL</strong>
+            <span>If website is available, the system tries to extract public emails.</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-dot">
+  <i data-lucide="star"></i>
+</div>
+          <div>
+            <strong>Rating</strong>
+            <span>Rating helps calculate opportunity and lead score.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

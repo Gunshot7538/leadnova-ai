@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+:root {
+  --g-bg: #f0f4ff;
+  --g-card: rgba(255,255,255,0.85);
+  --g-border: #e1e6ff;
+  --g-text: #0f172a;
+  --g-muted: #6b7280;
+  --g-purple: #8b5cf6;
+  --g-blue: #3b82f6;
+  --g-cyan: #06b6d4;
+}
+
+.generate-page{
+  width:min(1200px, calc(100% - 40px));
+  margin:30px auto;
+}
+
+.generate-header h1{
+  font-size:34px;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--g-purple),var(--g-blue),var(--g-cyan));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  margin-bottom:6px;
+}
+
+.generate-header p{
+  color:var(--g-muted);
+  margin-bottom:24px;
+}
+
+.generate-box{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:24px;
+}
+
+/* FORM CARD */
+.form-card{
+  background:var(--g-card);
+  border:1px solid var(--g-border);
+  border-radius:26px;
+  padding:28px;
+  box-shadow:0 20px 60px rgba(59,130,246,.08);
+  backdrop-filter:blur(18px);
+}
+
+.field{
+  margin-bottom:16px;
+}
+
+.field label{
+  font-weight:800;
+  margin-bottom:6px;
+  display:block;
+}
+
+.field input{
+  width:100%;
+  height:46px;
+  padding:0 14px;
+  border-radius:14px;
+  border:1px solid var(--g-border);
+  font-size:14px;
+  font-weight:700;
+}
+
+.field input:focus{
+  outline:none;
+  border-color:var(--g-blue);
+  box-shadow:0 0 0 4px rgba(59,130,246,.15);
+}
+
+/* BUTTON */
+.gen-btn{
+  width:100%;
+  height:46px;
+  border:none;
+  border-radius:14px;
+  color:white;
+  font-weight:900;
+  font-size:14px;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--g-purple),var(--g-blue));
+  transition:.3s;
+}
+
+.gen-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(59,130,246,.25);
+}
+
+/* PREVIEW */
+.preview{
+  background:linear-gradient(135deg,#111,#1a1a2e);
+  color:white;
+  border-radius:28px;
+  padding:28px;
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+}
+
+.preview h3{
+  font-size:24px;
+  margin-bottom:18px;
+}
+
+.preview-item{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:12px;
+  transition:.3s;
+}
+
+.preview-item:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,0.08);
+}
+
+.preview-item p{
+  color:#bbb;
+  margin-top:6px;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .generate-box{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+
+<div class="generate-page">
+
+  <div class="generate-header">
+    <h1>Generate B2B Leads</h1>
+    <p>Find high-quality businesses, analyze opportunities, and get ready-to-send outreach instantly.</p>
+  </div>
+
+  <div class="generate-box">
+
+    <!-- FORM -->
+    <div class="form-card">
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="field">
+          <label>Niche</label>
+          <input type="text" name="niche" placeholder="Dentists, Gyms, Cafes..." required>
+        </div>
+
+        <div class="field">
+          <label>Location</label>
+          <input type="text" name="location" placeholder="Ahmedabad, London, New York..." required>
+        </div>
+
+        <button class="gen-btn" type="submit">Generate Leads</button>
+      </form>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview">
+      <h3>What You Get</h3>
+
+      <div class="preview-item">
+        <strong>Business Data</strong>
+        <p>Name, location, phone, website, rating.</p>
+      </div>
+
+      <div class="preview-item">
+        <strong>AI Lead Score</strong>
+        <p>Automatically ranked high-conversion leads.</p>
+      </div>
+
+      <div class="preview-item">
+        <strong>Outreach Message</strong>
+        <p>Ready-to-copy personalized message.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

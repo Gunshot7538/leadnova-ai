@@ -1,0 +1,642 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+:root {
+  --dash-bg: #f0f4ff;
+  --dash-card: rgba(255, 255, 255, 0.92);
+  --dash-border: #dfe4f8;
+  --dash-text: #0f0f0f;
+  --dash-muted: #666b7f;
+  --dash-purple: #8b5cf6;
+  --dash-blue: #3b82f6;
+  --dash-cyan: #06b6d4;
+  --dash-green: #10b981;
+  --dash-red: #ef4444;
+  --dash-orange: #f59e0b;
+}
+
+.dashboard-page {
+  width: min(1400px, calc(100% - 48px));
+  margin: 24px auto 48px;
+  color: var(--dash-text);
+}
+
+.dashboard-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.page-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--dash-border);
+  color: var(--dash-blue);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.08);
+}
+
+.page-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--dash-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(6, 182, 212, 0.7);
+}
+
+.dashboard-title h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  margin: 10px 0 6px;
+  background: linear-gradient(135deg, var(--dash-purple), var(--dash-blue), var(--dash-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dashboard-title p {
+  color: var(--dash-muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.dashboard-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--dash-border);
+  background: white;
+  color: #27304d;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 15, 15, 0.05);
+  transition: 0.25s ease;
+}
+
+.dash-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(59, 130, 246, 0.16);
+}
+
+.dash-btn.primary {
+  color: white;
+  border: none;
+  background: linear-gradient(135deg, var(--dash-purple), var(--dash-blue));
+}
+
+.dash-btn.danger {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.25);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  background: var(--dash-card);
+  border: 1px solid var(--dash-border);
+  border-radius: 24px;
+  padding: 20px 22px;
+  min-height: 128px;
+  box-shadow: 0 18px 50px rgba(59, 130, 246, 0.08);
+  transition: 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+.stat::after {
+  content: "";
+  position: absolute;
+  right: -35px;
+  bottom: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  opacity: 0.18;
+  background: linear-gradient(135deg, var(--dash-purple), var(--dash-blue));
+}
+
+.stat:nth-child(2)::after {
+  background: linear-gradient(135deg, var(--dash-green), var(--dash-cyan));
+}
+
+.stat:nth-child(3)::after {
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+}
+
+.stat:nth-child(4)::after {
+  background: linear-gradient(135deg, #fb7185, #ef4444);
+}
+
+.stat:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 70px rgba(59, 130, 246, 0.13);
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(59, 130, 246, 0.18));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.stat h3 {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 900;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.stat p {
+  color: #7b83a6;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.filter-panel {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--dash-border);
+  border-radius: 24px;
+  padding: 16px;
+  margin-bottom: 22px;
+  box-shadow: 0 18px 50px rgba(59, 130, 246, 0.07);
+  backdrop-filter: blur(18px);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(180px, 240px) auto auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  height: 46px;
+  padding: 0 15px;
+  border: 1px solid var(--dash-border);
+  border-radius: 14px;
+  outline: none;
+  background: white;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(15, 15, 15, 0.04);
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--dash-blue);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.table-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--dash-border);
+  border-radius: 26px;
+  box-shadow: 0 22px 70px rgba(59, 130, 246, 0.1);
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+.table-card-header {
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.table-card-header h2 {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+}
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--dash-blue);
+  background: rgba(59, 130, 246, 0.1);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: collapse;
+}
+
+th {
+  background: #f5f7ff;
+  color: #7d86aa;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  font-weight: 900;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+td {
+  padding: 16px;
+  border-bottom: 1px solid #edf0fb;
+  vertical-align: top;
+  color: #2b3148;
+  font-size: 14px;
+  max-width: 260px;
+  word-break: break-word;
+}
+
+tr:hover td {
+  background: rgba(59, 130, 246, 0.035);
+}
+
+.business-name {
+  font-weight: 900;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.niche-pill {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--dash-purple);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.website-link {
+  color: var(--dash-blue);
+  font-weight: 800;
+}
+
+.muted {
+  color: #8b93b5;
+}
+
+.rating {
+  font-weight: 900;
+  color: #111827;
+}
+
+.score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.score.high {
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+}
+
+.score.mid {
+  background: linear-gradient(135deg, var(--dash-purple), var(--dash-blue));
+}
+
+.score.low {
+  background: linear-gradient(135deg, var(--dash-orange), var(--dash-red));
+}
+
+.opportunity-text {
+  color: #4b557a;
+  line-height: 1.45;
+}
+
+.message-box {
+  max-width: 340px;
+  max-height: 108px;
+  overflow-y: auto;
+  color: #4b557a;
+  line-height: 1.5;
+  font-size: 13px;
+  padding-right: 6px;
+}
+
+.message-box::-webkit-scrollbar {
+  width: 5px;
+}
+
+.message-box::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.25);
+  border-radius: 999px;
+}
+
+.copy-btn {
+  margin-top: 10px;
+  border: none;
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: white;
+  background: linear-gradient(135deg, var(--dash-purple), var(--dash-blue));
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.copy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.24);
+}
+
+.empty {
+  padding: 56px 20px;
+  text-align: center;
+  color: #7d86aa;
+}
+
+.empty strong {
+  display: block;
+  color: #111827;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-page {
+    width: min(100% - 32px, 1100px);
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters .dash-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-page {
+    width: min(100% - 24px, 720px);
+    margin-top: 16px;
+  }
+
+  .dashboard-hero {
+    flex-direction: column;
+  }
+
+  .dashboard-title h1 {
+    font-size: 28px;
+  }
+
+  .dashboard-actions {
+    width: 100%;
+  }
+
+  .dashboard-actions .dash-btn {
+    flex: 1;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .table-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .table-card-header .dash-btn {
+    width: 100%;
+  }
+}
+</style>
+
+<div class="dashboard-page">
+
+  <div class="dashboard-hero">
+    <div class="dashboard-title">
+      <div class="page-badge">Live Data</div>
+      <h1>Lead Dashboard</h1>
+      <p>Manage, filter, export, and convert your generated B2B leads.</p>
+    </div>
+
+    <div class="dashboard-actions">
+      <a class="dash-btn" href="/">← Website</a>
+      <a class="dash-btn primary" href="/app/generate/">+ Generate Leads</a>
+    </div>
+  </div>
+
+  <div class="stats">
+
+  <div class="stat">
+    <div class="icon-wrap">
+  <i data-lucide="target"></i>
+</div>
+    <h3>{{ total_leads }}</h3>
+    <p>Total Leads</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">
+      <i data-lucide="rocket"></i>
+    </div>
+    <h3>{{ high_score_leads }}</h3>
+    <p>High Score Leads</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">
+      <i data-lucide="mail"></i>
+    </div>
+    <h3>{{ emails_found }}</h3>
+    <p>Emails Found</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">
+      <i data-lucide="globe"></i>
+    </div>
+    <h3>{{ no_website_leads }}</h3>
+    <p>No Website Leads</p>
+  </div>
+
+</div>
+
+  <div class="filter-panel">
+    <form class="filters" method="GET">
+      <input type="text" name="q" placeholder="Search business name..." value="{{ query }}">
+
+      <select name="score">
+        <option value="">All Scores</option>
+        <option value="high" {% if score_filter == "high" %}selected{% endif %}>High Score</option>
+        <option value="medium" {% if score_filter == "medium" %}selected{% endif %}>Medium Score</option>
+        <option value="low" {% if score_filter == "low" %}selected{% endif %}>Low Score</option>
+      </select>
+
+      <button class="dash-btn primary" type="submit">Filter</button>
+      <a class="dash-btn" href="/app/export-csv/">Export CSV</a>
+      <a class="dash-btn danger" href="/app/clear-leads/">Clear All</a>
+    </form>
+  </div>
+
+  <div class="table-card">
+    <div class="table-card-header">
+      <h2>All Leads <span class="count-pill">{{ total_leads }}</span></h2>
+      <a class="dash-btn primary" href="/app/generate/">+ Generate Leads</a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Business</th>
+          <th>Niche</th>
+          <th>Location</th>
+          <th>Website</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Rating</th>
+          <th>Score</th>
+          <th>Opportunity</th>
+          <th>Outreach</th>
+        </tr>
+
+        {% for lead in leads %}
+        <tr>
+          <td>
+            <div class="business-name">{{ lead.business_name }}</div>
+          </td>
+
+          <td>
+            <span class="niche-pill">{{ lead.niche }}</span>
+          </td>
+
+          <td>{{ lead.location }}</td>
+
+          <td>
+            {% if lead.website %}
+              <a class="website-link" href="{{ lead.website }}" target="_blank">
+                {{ lead.website|truncatechars:28 }}
+              </a>
+            {% else %}
+              <span class="muted">No Website</span>
+            {% endif %}
+          </td>
+
+          <td>
+            {% if lead.email %}
+              {{ lead.email }}
+            {% else %}
+              <span class="muted">Not Found</span>
+            {% endif %}
+          </td>
+
+          <td>{{ lead.phone|default:"-" }}</td>
+
+          <td>
+            <span class="rating">⭐ {{ lead.rating }}</span>
+          </td>
+
+          <td>
+            {% if lead.score >= 70 %}
+              <span class="score high">{{ lead.score }}%</span>
+            {% elif lead.score >= 40 %}
+              <span class="score mid">{{ lead.score }}%</span>
+            {% else %}
+              <span class="score low">{{ lead.score }}%</span>
+            {% endif %}
+          </td>
+
+          <td>
+            <div class="opportunity-text">{{ lead.opportunity }}</div>
+          </td>
+
+          <td>
+            <div class="message-box" id="msg-{{ lead.id }}">{{ lead.outreach_message }}</div>
+            <button class="copy-btn" onclick="copyMessage('msg-{{ lead.id }}')">Copy Message</button>
+          </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+          <td colspan="10" class="empty">
+            <strong>No leads found yet.</strong>
+            Generate leads or upload a CSV to start analyzing opportunities.
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function copyMessage(id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(function () {
+    alert("Outreach message copied!");
+  });
+}
+</script>
+
+{% endblock %}

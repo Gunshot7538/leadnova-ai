@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadNovaAI Dashboard</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Sora', 'Inter', system-ui, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 55%, #f7fbff 100%);
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 270px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 26px 22px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px);
+  border-right: 1px solid #dfe7ff;
+  box-shadow: 18px 0 55px rgba(59, 130, 246, 0.08);
+  z-index: 100;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 950;
+  letter-spacing: -1px;
+  margin-bottom: 34px;
+  color: #111827;
+}
+
+.brand span {
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #334155;
+  padding: 14px 16px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 850;
+  transition: 0.28s ease;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  transform: translateX(5px);
+  box-shadow: 0 14px 34px rgba(59, 130, 246, 0.24);
+}
+
+.nav-item.light {
+  background: rgba(59, 130, 246, 0.08);
+  color: #2563eb;
+}
+
+.nav-item.light:hover {
+  color: #ffffff;
+}
+
+/* MAIN */
+.main {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+  min-height: 100vh;
+  padding: 24px 28px;
+}
+
+/* TOPBAR */
+.topbar {
+  display: none;
+}
+
+/* GLOBAL MESSAGE */
+.msg {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-weight: 800;
+}
+
+/* GLOBAL BUTTON FALLBACK */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  font-weight: 900;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.22);
+}
+
+.btn-light {
+  color: #27304d;
+  background: #ffffff;
+  border: 1px solid #dfe7ff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .app {
+    display: block;
+  }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-right: none;
+    border-bottom: 1px solid #dfe7ff;
+  }
+
+  .brand {
+    margin-bottom: 16px;
+    font-size: 24px;
+  }
+
+  .nav-item {
+    display: inline-flex;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    padding: 11px 13px;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px 14px;
+  }
+}
+</style>
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">LeadNova<span>AI</span></div>
+
+    <<a class="nav-item light" href="/">
+  <i data-lucide="home"></i> Website
+</a>
+
+<a class="nav-item" href="/app/">
+  <i data-lucide="bar-chart-3"></i> Dashboard
+</a>
+
+<a class="nav-item" href="/app/generate/">
+  <i data-lucide="search"></i> Generate Leads
+</a>
+
+<a class="nav-item" href="/app/upload-csv/">
+  <i data-lucide="folder"></i> Upload CSV
+</a>
+
+<a class="nav-item" href="/app/export-csv/">
+  <i data-lucide="download"></i> Export CSV
+</a>
+  </aside>
+
+  <main class="main">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="msg">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+  </main>
+
+</div>
+<script>
+lucide.createIcons();
+</script>
+
+</body>
+</html>
